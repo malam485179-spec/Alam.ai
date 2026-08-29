@@ -1,0 +1,156 @@
+index.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alam.ai - AI Video Generator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b0f19;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 700px;
+      margin: auto;
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      color: #6c8cff;
+    }
+
+    p {
+      color: #aaa;
+      margin-bottom: 30px;
+      font-size: 17px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 160px;
+      padding: 18px;
+      border-radius: 15px;
+      border: 1px solid #30384d;
+      background: #151b29;
+      color: white;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #6c8cff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #5865f2;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #result {
+      margin-top: 30px;
+      padding: 25px;
+      background: #151b29;
+      border-radius: 15px;
+      display: none;
+    }
+
+    .loading {
+      color: #8ea2ff;
+    }
+
+    footer {
+      margin-top: 50px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🎬 <span class="logo">Alam.ai</span></h1>
+
+    <p>
+      अपना Prompt लिखें और AI Video बनाने की शुरुआत करें।
+    </p>
+
+    <textarea id="prompt"
+      placeholder="Example: एक बच्चा बारिश में सड़क पर दौड़ रहा है..."></textarea>
+
+    <button onclick="generateVideo()">
+      ✨ Generate AI Video
+    </button>
+
+    <div id="result">
+      <h2>🎥 आपका Video तैयार हो रहा है...</h2>
+      <br>
+      <p class="loading">
+        अभी AI Video API connect नहीं है।
+      </p>
+    </div>
+
+    <footer>
+      © 2026 Alam.ai
+    </footer>
+
+  </div>
+
+  <script>
+    function generateVideo() {
+
+      const prompt = document.getElementById("prompt").value.trim();
+      const result = document.getElementById("result");
+
+      if (prompt === "") {
+        alert("पहले अपना Prompt लिखें!");
+        return;
+      }
+
+      result.style.display = "block";
+
+      result.innerHTML = `
+        <h2>🎬 Video Generation Started</h2>
+        <br>
+        <p>आपका Prompt:</p>
+        <p class="loading">${prompt}</p>
+        <br>
+        <p>AI Video API जोड़ने के बाद यहाँ असली वीडियो बनेगा।</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
